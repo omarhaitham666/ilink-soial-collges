@@ -1,4 +1,3 @@
-
 import {
   Camera,
   UserRound,
@@ -43,7 +42,7 @@ function Account() {
           <section className="group w-full min-w-0 overflow-hidden rounded-none border-0 bg-transparent shadow-none transition-all duration-300 sm:rounded-2xl sm:border sm:border-[#30263d] sm:bg-[#12111b] sm:shadow-[0_10px_35px_rgba(0,0,0,0.2)] sm:hover:border-[#49305e]">
 
             {/* Section Heading */}
-            <div className="relative overflow-hidden border-b border-[#30263d] bg-linear-to-r from-[#1c192a] to-[#12111b] px-0 py-3.5  sm:px-5 sm:py-4">
+            <div className="relative overflow-hidden border-b border-[#30263d] bg-linear-to-r from-[#1c192a] to-[#12111b] px-0 py-3.5 sm:px-5 sm:py-4">
               <div className="pointer-events-none absolute -right-10 -top-16 h-36 w-36 rounded-full bg-[#a855f7]/10 blur-3xl transition-all duration-500 group-hover:bg-[#a855f7]/15" />
 
               <div className="relative flex items-center gap-2.5 sm:gap-3">
@@ -92,26 +91,26 @@ function Account() {
                 <div className="relative flex min-w-0 flex-col gap-3 px-3 pb-4 sm:flex-row sm:items-end sm:gap-4 sm:px-5">
 
                   {/* Avatar */}
-                  <div className="relative mx-auto -mt-10 shrink-0 sm:mx-0 sm:-mt-12">
-                    <div className="h-20 w-20 overflow-hidden rounded-2xl border-4 border-[#0f0f16] bg-[#1c192a] shadow-[0_0_25px_rgba(168,85,247,0.15)] sm:h-24 sm:w-24">
-                      <img
-                        src={ProfileBaseData.avatar}
-                        alt="Profile picture"
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
+                  <div className="relative mx-0 -mt-10 shrink-0 sm:mx-0 sm:-mt-12">
+  <div className="h-20 w-20 overflow-hidden rounded-full border-4 border-[#0f0f16] bg-[#1c192a] shadow-[0_0_25px_rgba(168,85,247,0.15)] sm:h-32 sm:w-32">
+    <img
+      src={ProfileBaseData.avatar}
+      alt="Profile picture"
+      className="h-full w-full object-cover"
+    />
+  </div>
 
-                    <button
-                      type="button"
-                      aria-label="Change profile picture"
-                      className="absolute -bottom-1.5 -right-1.5 flex h-7 w-7 items-center justify-center rounded-lg border-2 border-[#0f0f16] bg-[#a855f7] text-white shadow-lg transition-all duration-300 hover:scale-110 hover:bg-[#9333ea] sm:-bottom-2 sm:-right-2 sm:h-8 sm:w-8 sm:rounded-xl"
-                    >
-                      <Camera size={13} />
-                    </button>
-                  </div>
+  <button
+    type="button"
+    aria-label="Change profile picture"
+    className="absolute -bottom-0.5 -right-0.5 flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#0f0f16] bg-[#a855f7] text-white shadow-lg transition-all duration-300 hover:scale-110 hover:bg-[#9333ea] sm:-bottom-1 sm:-right-1 sm:h-8 sm:w-8"
+  >
+    <Camera size={13} />
+  </button>
+</div>
 
                   {/* User Details */}
-                  <div className="min-w-0 flex-1 pb-1 text-center sm:text-left">
+                  <div className="min-w-0 flex-1 pb-1 text-left sm:text-left">
                     <h3 className="truncate text-sm font-bold text-white sm:text-base">
                       {ProfileBaseData.name}
                     </h3>
