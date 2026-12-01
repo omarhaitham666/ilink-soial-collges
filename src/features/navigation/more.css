@@ -1,14 +1,9 @@
 .il-more-page {
   width: min(100%, 38rem);
-  margin-inline: auto;
+  margin-top:-18px ;
   color: #f5effb;
 }
-.il-more-page h1 {
-  margin: 4px 0 18px;
-  font-size: 1.55rem;
-  line-height: 1.2;
-  font-weight: 700;
-}
+
 .il-more-page h2 {
   margin: 18px 4px 7px;
   color: #c2b4d0;
@@ -21,8 +16,7 @@
   list-style: none;
   overflow: hidden;
   border: 1px solid #302638;
-  border-radius: 14px;
-  background: #15111d;
+  border-radius: 24px;
 }
 .il-more-page li + li { border-top: 1px solid #292230; }
 .il-more-page a {
@@ -49,8 +43,8 @@
 }
 
 .il-more-profile img {
-  width: 100px;
-  height: 100px;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid #a855f7;
@@ -58,13 +52,13 @@
 
 .il-more-profile h3 {
   margin: 0 0 3px;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
   color: #f5f3ff;
 }
 
 .il-more-profile span {
-  font-size: 16x;
+  font-size: 14px;
   color: #a1a1aa;
   margin-left: 3px;
 }
@@ -76,16 +70,18 @@
   justify-content: center;
   width: 100%;
   margin-top: 10px;
-  padding: 14px 22px;
+  padding: 18px;
   border: 1px solid #30263d;
   border-radius: 14px;
   background: #1c192a;
   color: #f5f3ff;
+  text-align: center;
   font-size: 16px;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
   transition: 0.25s ease;
+  text-align: center;
 }
 
 .il-more-logout:hover {
