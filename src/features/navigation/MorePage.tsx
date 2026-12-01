@@ -32,10 +32,8 @@ const groups = [
 
 export default function MorePage() {
   return (
-    <section className="il-more-page" aria-labelledby="il-more-title">
-      <h1 id="il-more-title">More</h1>
 
-<div className="il-more-profile">
+   <> <div className="il-more-profile">
   <img
     src={ProfileBaseData.avatar}
     alt={ProfileBaseData.name}
@@ -46,7 +44,8 @@ export default function MorePage() {
     <span>@{ProfileBaseData.userName}</span>
   </div>
 </div>
-
+    <section className="il-more-page" aria-labelledby="il-more-title">
+    
       {groups.map(group => (
         <section key={group.title}>
           <h2>{group.title}</h2>
@@ -68,6 +67,6 @@ export default function MorePage() {
   Log out
 </Link>
 
-    </section>
+    </section></>
   )
 }
