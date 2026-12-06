@@ -71,3 +71,13 @@ export interface goalsInterface {
   category: "professional" | "education" | "personal";
   targetDate?: string;
 }
+
+////////////// connections type /////////
+
+export interface connections {
+  id:number
+  name:string
+  userName:string
+  avatar:string
+  jobTitle:string
+}

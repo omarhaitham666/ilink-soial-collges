@@ -25,6 +25,7 @@ import Privacy from '../features/settings/pages/Privacy'
 import Notifications from '../features/settings/pages/Notifications'
 import Appearance from '../features/settings/pages/Appearance'
 import Support from '../features/settings/pages/Support'
+import Connections from '../features/profile/pages/Connections'
 
 export const router = createBrowserRouter([
   {
@@ -54,6 +55,7 @@ export const router = createBrowserRouter([
           { path: 'posts', element: <Posts /> },
           { path: 'projects', element: <Projects /> },
           { path: 'goals', element: <Goals /> },
+          {path: 'connections' , element: <Connections />}
         ],
       },
 
