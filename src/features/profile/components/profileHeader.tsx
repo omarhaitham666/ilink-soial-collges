@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { ProfileBaseData } from "../data/profileData";
+import { mockConnections, ProfileBaseData } from "../data/profileData";
+import { Link } from "react-router-dom";
+import { UsersRound } from "lucide-react";
 
 function ProfileHeader() {
   const [avatarError, setAvatarError] = useState(false);
@@ -188,40 +190,24 @@ function ProfileHeader() {
           </div>
 
           {/* Connections Card */}
-          <div className="group/connections flex w-full shrink-0 items-center gap-3 rounded-2xl border border-[#30263d] bg-linear-to-br from-[#1c192a] to-[#12111b] px-4 py-3 transition-all duration-300 hover:-translate-y-1 hover:border-[#a855f7]/60 hover:shadow-[0_10px_30px_rgba(168,85,247,0.12)] sm:w-fit">
+       <Link
+  to="/profile/connections"
+  className="group/connections flex w-full shrink-0 items-center gap-3 rounded-2xl border border-[#30263d] bg-linear-to-br from-[#1c192a] to-[#12111b] px-4 py-1 transition-all duration-300 hover:-translate-y-1 hover:border-[#a855f7]/60 hover:shadow-[0_10px_30px_rgba(168,85,247,0.12)] sm:w-fit cursor-pointer"
+>
+ <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#a855f7]/15 text-[#c084fc] transition-all duration-300 group-hover/connections:rotate-6 group-hover/connections:scale-110 group-hover/connections:bg-[#a855f7]/25">
+  <UsersRound size={20} strokeWidth={1.7} />
+</div>
 
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#a855f7]/15 text-[#c084fc] transition-all duration-300 group-hover/connections:rotate-6 group-hover/connections:scale-110 group-hover/connections:bg-[#a855f7]/25">
+  <div>
+    <p className="text-xl font-extrabold pt-2 tabular-nums text-[#f5f3ff] transition-colors duration-300 group-hover/connections:text-[#c084fc]">
+      {mockConnections.length}
+    </p>
 
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                aria-hidden="true"
-                className="h-5 w-5"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m16 0v-2a4 4 0 0 0-3-3.87M14 3.13a4 4 0 0 1 0 7.75M14 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"
-                />
-              </svg>
-
-            </div>
-
-            <div className="space-y-0.5">
-
-              <p className="text-xl font-extrabold tabular-nums text-[#f5f3ff] transition-colors duration-300 group-hover/connections:text-[#c084fc]">
-                {ProfileBaseData.connectionsCount}
-              </p>
-
-              <p className="text-xs font-medium text-[#a1a1aa]">
-                Connections
-              </p>
-
-            </div>
-
-          </div>
+    <span className="text-xs font-medium text-[#a1a1aa]">
+      Connections
+    </span>
+  </div>
+</Link>
 
         </div>
       </div>

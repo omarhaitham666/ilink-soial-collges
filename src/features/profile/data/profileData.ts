@@ -1,6 +1,6 @@
 ///////////////// Mock Base Data ////////////
 
-import type { aboutInterface, goalsInterface, overviewInterface, postsInterface, ProfileBaseDataInterface, projectsInterface } from "../types/profileTypes";
+import type { aboutInterface, connections, goalsInterface, overviewInterface, postsInterface, ProfileBaseDataInterface, projectsInterface } from "../types/profileTypes";
 
 export const ProfileBaseData:ProfileBaseDataInterface = {
 
@@ -112,5 +112,68 @@ export const mockGoals: goalsInterface[] = [
       "Create meaningful projects that demonstrate my skills, creativity, and experience.",
     category: "professional",
     targetDate: "2027",
+  },
+];
+
+
+//////////// mock connections //////////
+
+
+export const mockConnections:connections[] = [
+  {
+    id: 1,
+    name: "Ahmed Hassan",
+    userName: "ahmed.hassan",
+    avatar: "https://i.pravatar.cc/150?img=12",
+    jobTitle: "Frontend Developer",
+  },
+  {
+    id: 2,
+    name: "Sara Mohamed",
+    userName: "sara.mohamed",
+    avatar: "https://i.pravatar.cc/150?img=47",
+    jobTitle: "UI/UX Designer",
+  },
+  {
+    id: 3,
+    name: "Omar Khaled",
+    userName: "omar.khaled",
+    avatar: "https://i.pravatar.cc/150?img=13",
+    jobTitle: "Backend Developer",
+  },
+  {
+    id: 4,
+    name: "Mariam Ali",
+    userName: "mariam.ali",
+    avatar: "https://i.pravatar.cc/150?img=44",
+    jobTitle: "Frontend Developer",
+  },
+  {
+    id: 5,
+    name: "Youssef Adel",
+    userName: "youssef.adel",
+    avatar: "https://i.pravatar.cc/150?img=11",
+    jobTitle: "Mobile Developer",
+  },
+  {
+    id: 6,
+    name: "Nour Ahmed",
+    userName: "nour.ahmed",
+    avatar: "https://i.pravatar.cc/150?img=49",
+    jobTitle: "Data Analyst",
+  },
+  {
+    id: 7,
+    name: "Mostafa Samir",
+    userName: "mostafa.samir",
+    avatar: "https://i.pravatar.cc/150?img=14",
+    jobTitle: "Full Stack Developer",
+  },
+  {
+    id: 8,
+    name: "Hana Mahmoud",
+    userName: "hana.mahmoud",
+    avatar: "https://i.pravatar.cc/150?img=45",
+    jobTitle: "Graphic Designer",
   },
 ];
