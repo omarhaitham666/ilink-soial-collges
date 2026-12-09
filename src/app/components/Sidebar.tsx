@@ -1,6 +1,6 @@
 import SidebarEmblem from './brand/SidebarEmblem'
 import { Link, NavLink } from 'react-router-dom'
-import { CircleHelp, Compass, House, Settings, UserRound } from 'lucide-react'
+import { CircleHelp, Compass, House, Settings, UserRound, UserRoundPlus } from 'lucide-react'
 
 const primary = [
   { to: '/feed', label: 'Home', icon: House },
@@ -11,6 +11,7 @@ const primary = [
 const secondary = [
   { to: '/settings', label: 'Settings', icon: Settings },
   { to: '/settings/help-support', label: 'Help & Support', icon: CircleHelp },
+  {to:'/suggestedFriends', label: 'Suggested Friends', icon:UserRoundPlus}
 ]
 
 export default function Sidebar() {

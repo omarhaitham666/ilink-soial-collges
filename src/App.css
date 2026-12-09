@@ -182,3 +182,11 @@
     border-right-color: var(--border);
   }
 }
+
+
+/* suggested friends page  */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}

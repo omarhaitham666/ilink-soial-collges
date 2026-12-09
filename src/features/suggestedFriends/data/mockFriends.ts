@@ -1,0 +1,68 @@
+import type { SuggestedFriend } from "./../types/friendsType";
+
+export const mockSuggestedFriends: SuggestedFriend[] = [
+  {
+    id: 1,
+    name: "Ahmed Hassan",
+    userName: "ahmed_hassan",
+    avatar: "https://i.pravatar.cc/150?img=12",
+    jobTitle: "Frontend Developer",
+    mutualConnectionsCount: 12,
+  },
+  {
+    id: 2,
+    name: "Sara Mohamed",
+    userName: "sara_mohamed",
+    avatar: "https://i.pravatar.cc/150?img=47",
+    jobTitle: "UI/UX Designer",
+    mutualConnectionsCount: 8,
+  },
+  {
+    id: 3,
+    name: "Omar Khaled",
+    userName: "omar_khaled",
+    avatar: "https://i.pravatar.cc/150?img=11",
+    jobTitle: "Backend Developer",
+    mutualConnectionsCount: 15,
+  },
+  {
+    id: 4,
+    name: "Mariam Adel",
+    userName: "mariam_adel",
+    avatar: "https://i.pravatar.cc/150?img=44",
+    jobTitle: "Product Designer",
+    mutualConnectionsCount: 6,
+  },
+  {
+    id: 5,
+    name: "Youssef Ali",
+    userName: "youssef_ali",
+    avatar: "https://i.pravatar.cc/150?img=13",
+    jobTitle: "Full Stack Developer",
+    mutualConnectionsCount: 10,
+  },
+  {
+    id: 6,
+    name: "Nour Ahmed",
+    userName: "nour_ahmed",
+    avatar: "https://i.pravatar.cc/150?img=49",
+    jobTitle: "Data Analyst",
+    mutualConnectionsCount: 4,
+  },
+  {
+    id: 7,
+    name: "Mostafa Ibrahim",
+    userName: "mostafa_ibrahim",
+    avatar: "https://i.pravatar.cc/150?img=14",
+    jobTitle: "Mobile App Developer",
+    mutualConnectionsCount: 9,
+  },
+  {
+    id: 8,
+    name: "Farah Samir",
+    userName: "farah_samir",
+    avatar: "https://i.pravatar.cc/150?img=45",
+    jobTitle: "Graphic Designer",
+    mutualConnectionsCount: 7,
+  },
+];

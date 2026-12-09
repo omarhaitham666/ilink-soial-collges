@@ -26,6 +26,7 @@ import Notifications from '../features/settings/pages/Notifications'
 import Appearance from '../features/settings/pages/Appearance'
 import Support from '../features/settings/pages/Support'
 import Connections from '../features/profile/pages/Connections'
+import SuggestedPage from '../features/suggestedFriends/SuggestedPage'
 
 export const router = createBrowserRouter([
   {
@@ -72,6 +73,7 @@ export const router = createBrowserRouter([
         ],
       },
 
+      {path:'suggestedFriends' , element:<SuggestedPage />},
       { path: '*', element: <h1>الصفحة غير موجودة</h1> },
     ],
   },
