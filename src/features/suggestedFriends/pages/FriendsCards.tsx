@@ -4,6 +4,7 @@ import { mockSuggestedFriends } from "../data/mockFriends";
 import {
   ArrowUpRight,
   Ellipsis,
+  Search,
   Sparkles,
   UserPlus,
   UsersRound,
@@ -11,12 +12,55 @@ import {
 
 function FriendsCard() {
   const [freinds] = useState<SuggestedFriend[]>(mockSuggestedFriends);
+const [input,setInput] = useState('')
+
+const filteredData = freinds.filter((friend)=> {
+ const Name = friend.name.toLocaleLowerCase().includes(input.toLocaleLowerCase())
+ const UserName = friend.userName.toLocaleLowerCase().includes(input.toLocaleLowerCase())
+ return Name || UserName
+} )
 
   return (
     <>
-      {freinds.length > 0 ? (
+
+ <section className="mb-5 rounded-2xl border border-[#30263d] bg-[#12111b] p-4">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+
+        {/* Search Input */}
+        <div className="relative flex-1">
+          <Search
+            size={18}
+            className="absolute top-1/2 left-4 -translate-y-1/2 text-[#71717a]"
+          />
+
+          <input
+            type="search"
+            placeholder="Search people by name, username..."
+            className="w-full rounded-xl border border-[#30263d] bg-[#09090f] py-3 pr-4 pl-11 text-sm text-[#f5f3ff] outline-none transition-all placeholder:text-[#71717a] focus:border-[#a855f7]/60 focus:ring-2 focus:ring-[#a855f7]/10"
+            onChange={(e)=> setInput(e.target.value) }
+          />
+        </div>
+
+        {/* Filters */}
+       
+      </div>
+
+      {/* Results Info */}
+      <div className="mt-4 flex items-center justify-between border-t border-[#30263d] pt-3">
+        <div className="flex items-center gap-2 text-xs text-[#a1a1aa]">
+          <UsersRound size={15} className="text-[#c084fc]" />
+          <span>People you may know</span>
+        </div>
+
+        <span className="text-[11px] text-[#71717a]">
+          Suggested connections
+        </span>
+      </div>
+    </section>
+
+      {filteredData.length > 0 ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {freinds.map((friend) => (
+          {filteredData.map((friend) => (
             <div
               key={friend.id}
               className="group relative overflow-hidden rounded-2xl border border-[#30263d] bg-[#12111b] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#a855f7]/50 hover:shadow-[0_12px_35px_rgba(168,85,247,0.12)]"
