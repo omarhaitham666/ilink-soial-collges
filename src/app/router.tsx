@@ -27,6 +27,14 @@ import Appearance from '../features/settings/pages/Appearance'
 import Support from '../features/settings/pages/Support'
 import Connections from '../features/profile/pages/Connections'
 import SuggestedPage from '../features/suggestedFriends/SuggestedPage'
+import TheHallPage from '../features/TheHall/TheHallPage'
+import FoundersPage from '../features/TheHall/Tabs/Founders'
+import TeamPage from '../features/TheHall/Tabs/Team'
+import ContributesPage from '../features/TheHall/Tabs/Contributors'
+import FoundMembers from '../features/TheHall/content/FoundersMembers'
+import TeamMembers from '../features/TheHall/content/TeamMembers'
+import ContributesMembers from '../features/TheHall/content/ContributesMembers'
+
 
 export const router = createBrowserRouter([
   {
@@ -74,6 +82,56 @@ export const router = createBrowserRouter([
       },
 
       {path:'suggestedFriends' , element:<SuggestedPage />},
+
+     
+{
+  path: "theHall",
+  element: <TheHallPage />,
+  children: [
+    {
+      element: <FoundersPage />,
+      children: [
+        {
+          index: true,
+          element: <Navigate to='founder/1' replace /> ,
+        },
+        {
+          path: "founder/:id",
+          element: <FoundMembers />,
+        },
+      ],
+    },
+   {
+  path: "teamCore",
+  element: <TeamPage />,
+  children: [
+    {
+      index: true,
+      element: <Navigate to="1" replace />,
+    },
+    {
+      path: ":id",
+      element: <TeamMembers />,
+    },
+  ],
+},
+    {
+      path: "contributes",
+      element: <ContributesPage />,
+      children : [
+        {
+          index:true,
+          element:<Navigate to="1" replace />
+        },{
+          path: ":id",
+          element:<ContributesMembers />
+        }
+      ]
+    },
+  ],
+}
+,
+
       { path: '*', element: <h1>الصفحة غير موجودة</h1> },
     ],
   },

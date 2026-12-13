@@ -149,3 +149,146 @@ body {
 .suggestion-orbit {
   animation: suggestionOrbit 10s linear infinite;
 }
+
+
+
+/* the hall page*/
+
+/* ========================================
+   HALL HERO - BACKGROUND
+======================================== */
+
+.hall-hero-image {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: auto;
+  right: 0;
+  width: 100%;
+  z-index: -30;
+
+  background-image: url("./../src/assets/the hall.png");
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  transform-origin: right center;
+
+  transform: scale(1);
+  transition:
+    transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 1s ease;
+  will-change: transform;
+}
+
+.hall-hero:hover .hall-hero-image {
+  transform: scale(1.035);
+}
+
+/* ========================================
+   CONTENT REVEAL
+======================================== */
+
+.hall-reveal {
+  opacity: 0;
+  animation: hallReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hall-reveal-delay-1 {
+  animation-delay: 0.15s;
+}
+
+.hall-reveal-delay-2 {
+  animation-delay: 0.3s;
+}
+
+.hall-reveal-delay-3 {
+  animation-delay: 0.45s;
+}
+
+@keyframes hallReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    filter: blur(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+/* ========================================
+   AMBIENT LIGHTING
+======================================== */
+
+.hall-glow {
+  animation: hallGlow 7s ease-in-out infinite alternate;
+}
+
+.hall-glow-delayed {
+  animation: hallGlow 9s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes hallGlow {
+  from {
+    opacity: 0.4;
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+
+  to {
+    opacity: 0.85;
+    transform: translate3d(-15px, 12px, 0) scale(1.12);
+  }
+}
+
+/* ========================================
+   RESPONSIVE BACKGROUND
+======================================== */
+
+@media (min-width: 1024px) {
+  .hall-hero-image {
+    width: 68%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 35%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 35%);
+  }
+}
+
+@media (max-width: 1023px) {
+  .hall-hero-image {
+    background-position: 72% center;
+  }
+}
+
+@media (max-width: 640px) {
+  .hall-hero-image {
+    background-size: auto 100%;
+    background-position: 70% center;
+  }
+
+  .hall-hero:hover .hall-hero-image {
+    transform: scale(1.015);
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hall-reveal,
+  .hall-glow,
+  .hall-glow-delayed {
+    animation: none;
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .hall-hero-image,
+  .hall-hero:hover .hall-hero-image {
+    transition: none;
+    transform: none;
+  }
+}
