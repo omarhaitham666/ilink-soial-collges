@@ -10,7 +10,6 @@ coverImage?:string
 jobTitle:string
 bio?:string
 connectionsCount:number
-
 }
 
 ///////// overview Type //////////
