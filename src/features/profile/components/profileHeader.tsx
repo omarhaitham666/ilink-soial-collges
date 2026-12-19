@@ -1,7 +1,8 @@
+
 import { useState } from "react";
-import { mockConnections, ProfileBaseData } from "../data/profileData";
+import { mockConnections, mockOverview, ProfileBaseData } from "../data/profileData";
 import { Link } from "react-router-dom";
-import { UsersRound } from "lucide-react";
+import { UsersRound, UserPlus, MapPin } from "lucide-react";
 
 function ProfileHeader() {
   const [avatarError, setAvatarError] = useState(false);
@@ -30,7 +31,7 @@ function ProfileHeader() {
       className="
         group/header relative isolate overflow-hidden
         -mx-4 w-[calc(100%+2rem)]
-        bg-[#12111b]
+        bg-transparent
         motion-safe:animate-[fadeIn_.7s_ease-out_both]
 
         sm:mx-0 sm:w-full
@@ -43,7 +44,7 @@ function ProfileHeader() {
       "
     >
       {/* Cover Image */}
-      <div className="group/cover relative h-32 overflow-hidden sm:h-44 lg:h-48 xl:h-52">
+      <div className="group/cover relative h-44 overflow-hidden sm:h-44 lg:h-48 xl:h-52">
         <img
           src={coverSrc}
           alt="Profile cover"
@@ -61,111 +62,107 @@ function ProfileHeader() {
       {/* Main Content */}
       <div className="relative px-4 pb-5 sm:px-7 sm:pb-6 lg:px-8">
 
-       {/* Avatar & Actions */}
-<div className="flex items-end justify-between gap-3 sm:flex-row sm:items-end sm:justify-between">
+        {/* Avatar & Actions */}
+        <div className="flex items-end justify-between gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
 
-  {/* Avatar */}
-  <div className="group/avatar relative z-10 -mt-11 w-fit shrink-0 sm:-mt-16">
+          {/* Avatar */}
+          <div className="group/avatar relative z-10 -mt-14 w-fit shrink-0 sm:-mt-16">
 
-    <div className="rounded-full border-4 border-[#12111b] bg-linear-to-br from-[#a855f7] to-[#30263d] p-0.75 shadow-[0_8px_30px_rgba(168,85,247,0.18)] transition-all duration-500 group-hover/avatar:scale-105 group-hover/avatar:shadow-[0_10px_35px_rgba(168,85,247,0.35)]">
+            <div className="rounded-full border-4 border-[#12111b] bg-linear-to-br from-[#a855f7] to-[#30263d] p-0.75 shadow-[0_8px_30px_rgba(168,85,247,0.18)] transition-all duration-500 group-hover/avatar:scale-105 group-hover/avatar:shadow-[0_10px_35px_rgba(168,85,247,0.35)]">
 
-      <img
-        src={avatarSrc}
-        alt={`${ProfileBaseData.name}'s profile`}
-        onError={() => setAvatarError(true)}
-        className="h-24 w-24 rounded-full border-2 border-[#12111b] object-cover sm:h-28 sm:w-28 lg:h-34 lg:w-34"
-      />
+              <img
+                src={avatarSrc}
+                alt={`${ProfileBaseData.name}'s profile`}
+                onError={() => setAvatarError(true)}
+                className="h-24 w-24 rounded-full border-2 border-[#12111b] object-cover sm:h-28 sm:w-28 lg:h-34 lg:w-34"
+              />
 
-    </div>
+            </div>
 
-    {/* Online Indicator */}
-    <span
-      className={`absolute bottom-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full border-[3px] border-[#12111b] sm:bottom-3 sm:right-3 ${
-        isOnline
-          ? "bg-[#36c99a] shadow-[0_0_12px_rgba(54,201,154,0.5)]"
-          : "bg-[#71717a]"
-      }`}
-      aria-label={isOnline ? "Online" : "Offline"}
-      title={isOnline ? "Online" : "Offline"}
-    >
-      {isOnline && (
-        <span
-          aria-hidden="true"
-          className="absolute h-full w-full animate-ping rounded-full bg-[#36c99a] opacity-40"
-        />
-      )}
-    </span>
+            {/* Online Indicator */}
+            <span
+              className={`absolute bottom-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full border-[3px] border-[#12111b] sm:bottom-3 sm:right-3 ${
+                isOnline
+                  ? "bg-[#36c99a] shadow-[0_0_12px_rgba(54,201,154,0.5)]"
+                  : "bg-[#71717a]"
+              }`}
+              aria-label={isOnline ? "Online" : "Offline"}
+              title={isOnline ? "Online" : "Offline"}
+            >
+              {isOnline && (
+                <span
+                  aria-hidden="true"
+                  className="absolute h-full w-full animate-ping rounded-full bg-[#36c99a] opacity-40"
+                />
+              )}
+            </span>
 
-  </div>
+          </div>
 
-  {/* Action Buttons */}
-  <div className="mb-1 flex items-center gap-2 sm:mb-0 sm:gap-2.5">
+          {/* Action Buttons */}
+          <div className="mb-1 flex items-center gap-2 sm:mb-0 sm:gap-2.5">
 
-    <button
-      type="button"
-      className="group/edit inline-flex items-center justify-center gap-1.5 rounded-lg bg-linear-to-r from-[#9333ea] via-[#a855f7] to-[#c084fc] px-3 py-2 text-xs font-semibold text-white shadow-[0_5px_20px_rgba(168,85,247,0.2)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(168,85,247,0.4)] active:translate-y-0 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c084fc] sm:rounded-xl sm:px-5 sm:py-2.5 sm:text-sm"
-    >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        aria-hidden="true"
-        className="h-3.5 w-3.5 sm:h-4 sm:w-4"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="m16.5 3.5 4 4M4 20l4.5-1 11-11a2.12 2.12 0 0 1-3-3l-11 11L4 20Z"
-        />
-      </svg>
+            {/* Edit Profile */}
+            <button
+              type="button"
+              className="group/edit inline-flex items-center justify-center gap-1.5 rounded-full bg-linear-to-r from-[#9333ea] via-[#a855f7] to-[#c084fc] px-4 py-2 text-xs font-semibold whitespace-nowrap text-white shadow-[0_5px_20px_rgba(168,85,247,0.2)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(168,85,247,0.4)] active:translate-y-0 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c084fc] sm:rounded-xl sm:px-5 sm:py-2.5 sm:text-sm"
+            >
+         
+              Edit Profile
+            </button>
 
-      Edit
-    </button>
+            {/* Mobile Add Friend Button */}
+            <button
+              type="button"
+              aria-label="Add friend"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#a855f7]/50 bg-[#1c192a] text-[#c084fc] transition-all duration-300 hover:border-[#a855f7] hover:bg-[#a855f7]/15 hover:shadow-[0_5px_18px_rgba(168,85,247,0.15)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c084fc] sm:hidden"
+            >
+              <UserPlus size={17} strokeWidth={1.8} />
+            </button>
 
-    <button
-      type="button"
-      className="group/share inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#30263d] bg-[#1c192a] px-3 py-2 text-xs font-semibold text-[#f5f3ff] transition-all duration-300 hover:-translate-y-1 hover:border-[#a855f7]/70 hover:bg-[#252033] hover:shadow-[0_8px_25px_rgba(168,85,247,0.12)] active:translate-y-0 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c084fc] sm:rounded-xl sm:px-5 sm:py-2.5 sm:text-sm"
-    >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        aria-hidden="true"
-        className="h-3.5 w-3.5 sm:h-4 sm:w-4"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M12 16V4m0 0L7 9m5-5 5 5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"
-        />
-      </svg>
+            {/* Desktop Share Button */}
+            <button
+              type="button"
+              className="group/share hidden items-center justify-center gap-1.5 rounded-xl border border-[#30263d] bg-[#1c192a] px-5 py-2.5 text-sm font-semibold text-[#f5f3ff] transition-all duration-300 hover:-translate-y-1 hover:border-[#a855f7]/70 hover:bg-[#252033] hover:shadow-[0_8px_25px_rgba(168,85,247,0.12)] active:translate-y-0 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c084fc] sm:inline-flex"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                aria-hidden="true"
+                className="h-4 w-4"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 16V4m0 0L7 9m5-5 5 5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"
+                />
+              </svg>
 
-      Share
-    </button>
+              Share
+            </button>
 
-  </div>
-
-</div>
+          </div>
+        </div>
 
         {/* User Information */}
-        <div className="mt-4 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+        <div className="mt-4 flex flex-col gap-4 sm:mt-4 sm:gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
 
           <div className="min-w-0 flex-1 space-y-2.5">
 
-            {/* Name & Username */}
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2 sm:gap-x-3">
+       {/* Name & Username */}
+<div className="flex flex-col items-start gap-1">
 
-              <h1 className="min-w-0 text-2xl font-extrabold tracking-tight text-[#f5f3ff] transition-colors duration-300 hover:text-[#c084fc] sm:text-3xl">
-                {ProfileBaseData.name}
-              </h1>
+  <h1 className="text-[22px] font-extrabold tracking-tight text-[#f5f3ff] transition-colors duration-300 hover:text-[#c084fc] sm:text-3xl">
+    {ProfileBaseData.name}
+  </h1>
 
-              <span className="max-w-full truncate rounded-lg border border-[#30263d] bg-[#1c192a] px-2.5 py-1 text-xs font-medium text-[#a1a1aa] transition-all duration-300 hover:border-[#6b438d] hover:text-[#c084fc] sm:px-3 sm:text-sm">
-                @{ProfileBaseData.userName}
-              </span>
+  <span className="text-sm font-medium text-[#a1a1aa] transition-colors duration-300 hover:text-[#c084fc]">
+    @{ProfileBaseData.userName}
+  </span>
 
-            </div>
+</div>
 
             {/* Job Title */}
             {ProfileBaseData.jobTitle && (
@@ -173,7 +170,7 @@ function ProfileHeader() {
 
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#a855f7] shadow-[0_0_10px_rgba(168,85,247,0.7)]" />
 
-                <p className="text-sm font-bold tracking-wide text-[#c084fc]">
+                <p className="text-[13px] font-bold tracking-wide text-[#c084fc] sm:text-sm">
                   {ProfileBaseData.jobTitle}
                 </p>
 
@@ -182,32 +179,48 @@ function ProfileHeader() {
 
             {/* Bio */}
             {ProfileBaseData.bio && (
-              <p className="max-w-3xl text-[13px] leading-5 text-[#a1a1aa] sm:text-sm sm:leading-6 md:text-base md:leading-7">
+              <p className="max-w-3xl text-[13px] leading-[1.7] text-[#a1a1aa] sm:text-sm sm:leading-6 md:text-base md:leading-7">
                 {ProfileBaseData.bio}
               </p>
             )}
 
           </div>
 
-          {/* Connections Card */}
-       <Link
-  to="/profile/connections"
-  className="group/connections flex w-full shrink-0 items-center gap-3 rounded-2xl border border-[#30263d] bg-linear-to-br from-[#1c192a] to-[#12111b] px-4 py-1 transition-all duration-300 hover:-translate-y-1 hover:border-[#a855f7]/60 hover:shadow-[0_10px_30px_rgba(168,85,247,0.12)] sm:w-fit cursor-pointer"
->
- <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#a855f7]/15 text-[#c084fc] transition-all duration-300 group-hover/connections:rotate-6 group-hover/connections:scale-110 group-hover/connections:bg-[#a855f7]/25">
-  <UsersRound size={20} strokeWidth={1.7} />
-</div>
 
-  <div>
-    <p className="text-xl font-extrabold pt-2 tabular-nums text-[#f5f3ff] transition-colors duration-300 group-hover/connections:text-[#c084fc]">
-      {mockConnections.length}
-    </p>
+{/* Location */}
+{mockOverview.location && (
+  <div className="flex items-center gap-2 text-[#a1a1aa]">
+    <MapPin
+      size={15}
+      strokeWidth={1.8}
+      className="shrink-0 text-[#c084fc]"
+    />
 
-    <span className="text-xs font-medium text-[#a1a1aa]">
-      Connections
+    <span className="text-xs font-medium sm:text-sm">
+      {mockOverview.location}
     </span>
   </div>
-</Link>
+)}
+
+          {/* Desktop Connections Card */}
+          <Link
+            to="/profile/connections"
+            className="group/connections hidden w-full shrink-0 items-center gap-3 rounded-2xl border border-[#30263d] bg-linear-to-br from-[#1c192a] to-[#12111b] px-4 py-1 transition-all duration-300 hover:-translate-y-1 hover:border-[#a855f7]/60 hover:shadow-[0_10px_30px_rgba(168,85,247,0.12)] cursor-pointer sm:flex sm:w-fit"
+          >
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#a855f7]/15 text-[#c084fc] transition-all duration-300 group-hover/connections:rotate-6 group-hover/connections:scale-110 group-hover/connections:bg-[#a855f7]/25">
+              <UsersRound size={20} strokeWidth={1.7} />
+            </div>
+
+            <div>
+              <p className="pt-2 text-xl font-extrabold tabular-nums text-[#f5f3ff] transition-colors duration-300 group-hover/connections:text-[#c084fc]">
+                {mockConnections.length}
+              </p>
+
+              <span className="text-xs font-medium text-[#a1a1aa]">
+                Connections
+              </span>
+            </div>
+          </Link>
 
         </div>
       </div>
